@@ -88,6 +88,7 @@ public class ProductService {
         product.setName(productDto.getName());
         product.setPrice(productDto.getPrice());
         product.setQuantity(productDto.getQuantity());
+        product.setCategory(productDto.getCategory());
 
         return product;
     }
