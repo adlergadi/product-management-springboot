@@ -1,4 +1,4 @@
-# Spring Boot Essentials
+# Product management 
 
 API REST desenvolvida com **Java e Spring Boot** para estudo dos principais conceitos envolvidos na construção de aplicações backend.
 
