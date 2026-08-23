@@ -3,6 +3,7 @@ package br.com.gadioli.spring_boot_essentials.service;
 import br.com.gadioli.spring_boot_essentials.database.model.ProductEntity;
 import br.com.gadioli.spring_boot_essentials.database.repository.ProductRepository;
 import br.com.gadioli.spring_boot_essentials.dto.ProductDto;
+import br.com.gadioli.spring_boot_essentials.exception.IllegalArgumentException;
 import br.com.gadioli.spring_boot_essentials.exception.NotFoundException;
 import org.springframework.stereotype.Service;
 
