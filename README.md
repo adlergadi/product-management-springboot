@@ -1,4 +1,4 @@
-# Product management 
+# Product Management API
 
 API REST desenvolvida com **Java e Spring Boot** para estudo dos principais conceitos envolvidos na construção de aplicações backend.
 
@@ -30,11 +30,50 @@ O objetivo deste projeto é praticar conceitos fundamentais de desenvolvimento b
 * Java
 * Spring Boot
 * Spring Web
+* Springdoc OpenAPI (Swagger)
 * Jakarta Validation
 * Lombok
 * Maven
 
 ---
+
+## Como executar
+
+### Pré-requisitos
+
+Para executar o projeto, é necessário ter instalado:
+
+- Java
+- Maven
+- Git
+
+### 1. Clone o repositório
+
+Abra o terminal e execute:
+
+```bash
+git clone https://github.com/adlergadi/product-management-springboot.git
+```
+
+### 2. Acesse a pasta do projeto
+
+Entre no diretório do projeto:
+
+```bash
+cd product-management-springboot
+```
+
+### 3. Execute a aplicação
+
+Execute o projeto utilizando o Maven:
+
+```bash
+mvn spring-boot:run
+```
+
+A aplicação será iniciada por padrão em:
+
+`http://localhost:8080`
 
 ## Estrutura do projeto
 
@@ -85,13 +124,7 @@ O `ProductService` concentra as regras de negócio da aplicação, como:
 
 ### Repository
 
-O `ProductRepository` representa a camada de acesso aos dados.
-
-Na versão atual do projeto, os produtos são armazenados em memória utilizando um `ArrayList`.
-
-Isso significa que os dados são perdidos quando a aplicação é encerrada.
-
-A utilização de banco de dados será adicionada posteriormente durante a evolução do projeto.
+O `ProductRepository` representa a camada de acesso aos dados. Na versão atual, a persistência é simulada em memória.
 
 ### DTO
 
@@ -107,7 +140,7 @@ Atualmente são tratados erros como produtos não encontrados e erros internos d
 
 ---
 
-# Funcionalidades
+## Funcionalidades
 
 Atualmente a API permite:
 
@@ -124,151 +157,35 @@ Atualmente a API permite:
 
 ---
 
-# Endpoints
+## Documentação da API
 
-Base URL:
+A API possui documentação interativa utilizando Swagger/OpenAPI.
 
-```http
-/v1/produtos
-```
+Após iniciar a aplicação, acesse:
 
-## Listar produtos
+`http://localhost:8080/swagger-ui/index.html`
 
-```http
-GET /v1/produtos
-```
+## Endpoints
 
-Exemplo de resposta:
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/v1/products` | Lista todos os produtos |
+| GET | `/v1/products/{id}` | Busca produto por ID |
+| GET | `/v1/products/name/{name}` | Busca produto por nome |
+| GET | `/v1/products/category/{category}` | Busca produtos por categoria |
+| GET | `/v1/products/price?min={min}&max={max}` | Busca produtos por faixa de preço |
+| POST | `/v1/products` | Cadastra um produto |
+| PUT | `/v1/products/{id}` | Atualiza um produto |
+| DELETE | `/v1/products/{id}` | Remove um produto |
 
-```json
-[
-  {
-    "id": 1,
-    "name": "10 Subject Notebook",
-    "price": 25.90,
-    "quantity": 30,
-    "category": "Notebooks"
-  }
-]
-```
+Para detalhes sobre parâmetros, requisições e respostas, consulte a documentação Swagger.
 
 ---
 
-## Buscar produto por ID
+## Validações
 
-```http
-GET /v1/produtos/{id}
-```
 
-Exemplo:
-
-```http
-GET /v1/produtos/1
-```
-
----
-
-## Buscar produto pelo nome
-
-```http
-GET /v1/produtos/name/{name}
-```
-
-Exemplo:
-
-```http
-GET /v1/produtos/name/Black Pen
-```
-
----
-
-## Buscar produtos por categoria
-
-```http
-GET /v1/produtos/category/{category}
-```
-
-Exemplo:
-
-```http
-GET /v1/produtos/category/Pens
-```
-
----
-
-## Buscar produtos por faixa de preço
-
-```http
-GET /v1/produtos/price?min={valor}&max={valor}
-```
-
-Exemplo:
-
-```http
-GET /v1/produtos/price?min=2.00&max=10.00
-```
-
----
-
-## Cadastrar produto
-
-```http
-POST /v1/produtos
-```
-
-Exemplo de requisição:
-
-```json
-{
-  "name": "Pencil",
-  "price": 1.50,
-  "quantity": 50,
-  "category": "Pencils"
-}
-```
-
----
-
-## Atualizar produto
-
-```http
-PUT /v1/produtos/{id}
-```
-
-Exemplo:
-
-```http
-PUT /v1/produtos/1
-```
-
-```json
-{
-  "name": "Updated Notebook",
-  "price": 29.90,
-  "quantity": 25,
-  "category": "Notebooks"
-}
-```
-
----
-
-## Excluir produto
-
-```http
-DELETE /v1/produtos/{id}
-```
-
-Exemplo:
-
-```http
-DELETE /v1/produtos/1
-```
-
----
-
-# Validações
-
-Durante o cadastro de produtos são aplicadas algumas validações:
+Os dados recebidos pela API são submetidos às seguintes validações:
 
 | Campo      | Regra                                      |
 | ---------- | ------------------------------------------ |
@@ -279,7 +196,7 @@ Durante o cadastro de produtos são aplicadas algumas validações:
 
 ---
 
-# Armazenamento atual
+## Armazenamento atual
 
 Atualmente os produtos são armazenados em memória utilizando uma lista Java.
 
@@ -291,18 +208,18 @@ Essa implementação foi utilizada propositalmente para facilitar o aprendizado 
 
 ---
 
-# Próximas evoluções
+## Próximas evoluções
 
 O projeto será expandido gradualmente conforme o avanço dos estudos.
 
-## Curto prazo
+### Curto prazo
 
 * melhorar o tratamento de exceções;
 * adicionar validações às operações de atualização;
 * criar testes unitários;
 * adicionar novas funcionalidades relacionadas ao estoque.
 
-## Médio prazo
+### Médio prazo
 
 * adicionar Spring Data JPA;
 * utilizar banco H2 para estudos;
@@ -311,7 +228,7 @@ O projeto será expandido gradualmente conforme o avanço dos estudos.
 * implementar consultas utilizando repositories do Spring Data;
 * ampliar testes com JUnit e Mockito.
 
-## Longo prazo
+### Longo prazo
 
 * adicionar paginação;
 * criar gerenciamento de categorias;
@@ -324,7 +241,7 @@ O projeto será expandido gradualmente conforme o avanço dos estudos.
 
 ---
 
-# Status do projeto
+## Status do projeto
 
  **Em desenvolvimento**
 
