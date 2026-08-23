@@ -57,7 +57,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    @ResponseStatus(HttpStatus.CREATED)
+    @ResponseStatus(HttpStatus.OK)
     public ProductEntity updateProduct(@PathVariable Integer id,
                                        @RequestBody ProductDto productDto) throws NotFoundException {
         return produtoService.updateProduct(productDto, id);
