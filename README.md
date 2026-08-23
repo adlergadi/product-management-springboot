@@ -300,7 +300,6 @@ O projeto será expandido gradualmente conforme o avanço dos estudos.
 * melhorar o tratamento de exceções;
 * adicionar validações às operações de atualização;
 * criar testes unitários;
-* melhorar a padronização dos endpoints;
 * adicionar novas funcionalidades relacionadas ao estoque.
 
 ## Médio prazo
